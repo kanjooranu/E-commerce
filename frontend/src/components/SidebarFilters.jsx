@@ -8,9 +8,6 @@ export default function SidebarFilters({
   onInStockChange,
   featuredOnly,
   onFeaturedChange,
-  onAddClick,
-  onEditClick,
-  onDeleteClick,
 }) {
   const options = categories.length
     ? ['All', ...categories.filter((c) => c !== 'All')]
@@ -18,47 +15,17 @@ export default function SidebarFilters({
 
   return (
     <aside className="sidebar-filters" id="categories">
-      <h2>Filters</h2>
+      <h2>Explore Products</h2>
+      <p className="sidebar-subtitle">Browse products using smart filters.</p>
 
-      {/* CRUD BUTTONS */}
-      <div className="admin-actions">
-        <button
-          type="button"
-          className="admin-btn add-btn"
-          onClick={onAddClick}
-        >
-          + Add Product
-        </button>
-
-        <button
-          type="button"
-          className="admin-btn edit-btn"
-          onClick={onEditClick}
-        >
-          ✏ Edit Product
-        </button>
-
-        <button
-          type="button"
-          className="admin-btn delete-btn"
-          onClick={onDeleteClick}
-        >
-          🗑 Delete Product
-        </button>
-      </div>
-
-      {/* CATEGORY */}
       <div className="filter-group">
-        <h3>Category</h3>
-
+        <h3>Categories</h3>
         <div className="filter-chips">
           {options.map((category) => (
             <button
               key={category}
               type="button"
-              className={`filter-chip ${
-                selectedCategory === category ? 'active' : ''
-              }`}
+              className={`filter-chip ${selectedCategory === category ? 'active' : ''}`}
               onClick={() => onCategoryChange(category)}
             >
               {category}
@@ -67,31 +34,27 @@ export default function SidebarFilters({
         </div>
       </div>
 
-      {/* AVAILABILITY */}
       <div className="filter-group">
         <h3>Availability</h3>
-
         <label className="checkbox-row">
           <input
             type="checkbox"
             checked={inStockOnly}
             onChange={(e) => onInStockChange(e.target.checked)}
           />
-          In stock only
+          In Stock Only
         </label>
       </div>
 
-      {/* HIGHLIGHTS */}
       <div className="filter-group">
         <h3>Highlights</h3>
-
         <label className="checkbox-row">
           <input
             type="checkbox"
             checked={featuredOnly}
             onChange={(e) => onFeaturedChange(e.target.checked)}
           />
-          Featured products
+          Featured Products
         </label>
       </div>
     </aside>

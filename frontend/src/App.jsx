@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
-import FeaturedProducts from './components/FeaturedProducts';
 import SidebarFilters from './components/SidebarFilters';
 import ProductToolbar from './components/ProductToolbar';
 import ProductGrid from './components/ProductGrid';
@@ -28,8 +27,23 @@ export default function App() {
   const [cartItems, setCartItems] = useState([]);
   const [showAddModal, setShowAddModal] = useState(false);
   const [showEditModal, setShowEditModal] = useState(false);
-  const [selectedEditProduct, setSelectedEditProduct] = useState(null);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
+
+  const openEditModal = () => {
+    if (products.length === 0) {
+      alert('No products available');
+      return;
+    }
+    setShowEditModal(true);
+  };
+
+  const openDeleteModal = () => {
+    if (products.length === 0) {
+      alert('No products available');
+      return;
+    }
+    setShowDeleteModal(true);
+  };
   const handleAddProduct = async (productData) => {
    try {
     const response = await fetch('/api/products', {
@@ -150,11 +164,6 @@ export default function App() {
     return sortProducts(filtered, sortBy);
   }, [products, search, selectedCategory, inStockOnly, featuredOnly, sortBy]);
 
-  const featuredProducts = useMemo(
-    () => products.filter((product) => product.isFeatured).slice(0, 3),
-    [products]
-  );
-
   const cartTotal = cartItems.reduce((sum, item) => sum + item.displayPrice, 0);
 
   function handleAddToCart(product) {
@@ -186,39 +195,16 @@ export default function App() {
       <main className="storefront" id="shop">
         {error && <p className="error-banner">{error}</p>}
 
-        <FeaturedProducts
-          products={featuredProducts}
-          onView={setSelectedProduct}
-          onAddToCart={handleAddToCart}
-          cartItems={cartItems}
-        />
-
         <section className="catalog">
-         <SidebarFilters
-           categories={categories}
-           selectedCategory={selectedCategory}
-           onCategoryChange={setSelectedCategory}
-           inStockOnly={inStockOnly}
-           onInStockChange={setInStockOnly}
-           featuredOnly={featuredOnly}
-           onFeaturedChange={setFeaturedOnly}
-           onAddClick={() => setShowAddModal(true)}
-           onEditClick={() => {
-           if (products.length === 0) {
-              alert('No products available');
-              return;
-            }
-            setShowEditModal(true);
-          }}
-           onDeleteClick={() => {
-           if (products.length === 0) {
-             alert('No products available');
-             return;
-            }
-
-  setShowDeleteModal(true);
-}}
-         />
+          <SidebarFilters
+            categories={categories}
+            selectedCategory={selectedCategory}
+            onCategoryChange={setSelectedCategory}
+            inStockOnly={inStockOnly}
+            onInStockChange={setInStockOnly}
+            featuredOnly={featuredOnly}
+            onFeaturedChange={setFeaturedOnly}
+          />
 
           <div className="catalog-main">
             <ProductToolbar
@@ -227,6 +213,9 @@ export default function App() {
               sortBy={sortBy}
               onSortChange={setSortBy}
               resultCount={filteredProducts.length}
+              onAddClick={() => setShowAddModal(true)}
+              onEditClick={openEditModal}
+              onDeleteClick={openDeleteModal}
             />
 
             {loading ? (
