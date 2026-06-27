@@ -1,104 +1,210 @@
 import { useState, useEffect } from 'react';
-import ProductFormFields, { buildProductPayload } from './ProductFormFields';
+import TextField from '@mui/material/TextField';
 
-export default function EditProductModal({ open, onClose, products = [], onSave }) {
+export default function EditProductModal({
+  open,
+  onClose,
+  products= [],
+  onSave,
+}) {
   const [selectedId, setSelectedId] = useState('');
-  const [form, setForm] = useState({
-    productName: '',
-    price: '',
-    discountEnabled: false,
-    discountPercent: 0,
-    starRating: 5,
-    imageUrl: '',
-    tags: '',
-    description: '',
-  });
-
-  const loadProduct = (id) => {
-    const product = products.find((item) => item._id === id);
-    if (!product) return;
-
-    const avgRating = product.ratings?.length
-      ? Math.round(product.ratings.reduce((a, b) => a + b, 0) / product.ratings.length)
-      : 5;
-
-    setSelectedId(product._id);
-    setForm({
-      productName: product.name || '',
-      price: product.price ?? '',
-      discountEnabled: (product.discountPercent || 0) > 0,
-      discountPercent: product.discountPercent || 0,
-      starRating: avgRating,
-      imageUrl: product.image || '',
-      tags: Array.isArray(product.tags) ? product.tags.join(', ') : '',
-      description: product.description || '',
-    });
-  };
+  const [productName, setProductName] = useState('');
+  const [price, setPrice] = useState('');
+  const [imageUrl, setImageUrl] = useState('');
+  const [tags, setTags] = useState('');
+  const [description, setDescription] = useState('');
 
   useEffect(() => {
-    if (open && products.length) loadProduct(products[0]._id);
+    if (open && products.length > 0) {
+      const firstProduct = products[0];
+
+      setSelectedId(firstProduct._id);
+      setProductName(firstProduct.name || '');
+      setPrice(firstProduct.price || '');
+      setImageUrl(firstProduct.image || '');
+      setTags(
+        Array.isArray(firstProduct.tags)
+          ? firstProduct.tags.join(', ')
+          : ''
+      );
+      setDescription(firstProduct.description || '');
+    }
   }, [open, products]);
 
-  if (!open || !products.length) return null;
+  const handleProductChange = (id) => {
+    const selectedProduct = products.find(
+      (product) => product._id === id
+    );
 
-  const update = (key, value) => setForm((current) => ({ ...current, [key]: value }));
+    if (!selectedProduct) return;
 
-  const handleSave = () => {
-    if (!form.productName || !form.price || !form.imageUrl || !form.tags.trim()) {
-      alert('Please fill all required fields');
-      return;
-    }
-
-    onSave(selectedId, buildProductPayload(form));
+    setSelectedId(selectedProduct._id);
+    setProductName(selectedProduct.name || '');
+    setPrice(selectedProduct.price || '');
+    setImageUrl(selectedProduct.image || '');
+    setTags(
+      Array.isArray(selectedProduct.tags)
+        ? selectedProduct.tags.join(', ')
+        : ''
+    );
+    setDescription(selectedProduct.description || '');
   };
+
+  if (!open || products.length === 0) return null;
 
   return (
     <>
-      <div className="modal-overlay" onClick={onClose} />
-      <div className="modal-panel modal-panel-form" onClick={(e) => e.stopPropagation()}>
-        <button className="modal-close" type="button" onClick={onClose}>×</button>
+      <div
+        className="modal-overlay"
+        onClick={onClose}
+      />
+
+      <div
+        className="modal-panel"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          className="modal-close"
+          type="button"
+          onClick={onClose}
+        >
+          ×
+        </button>
+
         <div className="modal-content">
           <h2>Edit Product</h2>
 
-          <label className="form-field">
-            <span className="form-label">Select Product</span>
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '18px',
+              marginTop: '20px',
+            }}
+          >
             <select
-              className="form-select"
               value={selectedId}
-              onChange={(e) => loadProduct(e.target.value)}
+              onChange={(e) =>
+                handleProductChange(e.target.value)
+              }
+              style={{
+                padding: '14px',
+                borderRadius: '10px',
+                border: '1px solid #ddd',
+                fontSize: '16px',
+              }}
             >
               {products.map((product) => (
-                <option key={product._id} value={product._id}>
+                <option
+                  key={product._id}
+                  value={product._id}
+                >
                   {product.name}
                 </option>
               ))}
             </select>
-          </label>
 
-          <ProductFormFields
-            productName={form.productName}
-            onProductNameChange={(v) => update('productName', v)}
-            price={form.price}
-            onPriceChange={(v) => update('price', v)}
-            discountEnabled={form.discountEnabled}
-            onDiscountEnabledChange={(v) => update('discountEnabled', v)}
-            discountPercent={form.discountPercent}
-            onDiscountPercentChange={(v) => update('discountPercent', v)}
-            starRating={form.starRating}
-            onStarRatingChange={(v) => update('starRating', v)}
-            imageUrl={form.imageUrl}
-            onImageUrlChange={(v) => update('imageUrl', v)}
-            tags={form.tags}
-            onTagsChange={(v) => update('tags', v)}
-            description={form.description}
-            onDescriptionChange={(v) => update('description', v)}
-          />
+            <TextField
+              label="Product Name"
+              variant="outlined"
+              fullWidth
+              value={productName}
+              onChange={(e) =>
+                setProductName(e.target.value)
+              }
+            />
 
-          <div className="modal-form-actions">
-            <button className="btn btn-primary" type="button" onClick={handleSave}>
+            <TextField
+              label="Price"
+              variant="outlined"
+              type="number"
+              fullWidth
+              value={price}
+              onChange={(e) =>
+                setPrice(e.target.value)
+              }
+            />
+
+            <TextField
+              label="Image URL"
+              variant="outlined"
+              fullWidth
+              value={imageUrl}
+              onChange={(e) =>
+                setImageUrl(e.target.value)
+              }
+            />
+
+            {imageUrl && (
+              <img
+                src={imageUrl}
+                alt="Preview"
+                style={{
+                  width: '100%',
+                  maxHeight: '250px',
+                  objectFit: 'contain',
+                  border: '1px solid #ddd',
+                  borderRadius: '12px',
+                  padding: '10px',
+                  background: '#fff',
+                }}
+              />
+            )}
+
+            <TextField
+              label="Tags"
+              variant="outlined"
+              fullWidth
+              value={tags}
+              onChange={(e) =>
+                setTags(e.target.value)
+              }
+            />
+
+            <TextField
+              label="Description"
+              variant="outlined"
+              fullWidth
+              multiline
+              rows={4}
+              value={description}
+              onChange={(e) =>
+                setDescription(e.target.value)
+              }
+            />
+          </div>
+
+          <div
+            style={{
+              display: 'flex',
+              gap: '12px',
+              marginTop: '24px',
+            }}
+          >
+            <button
+              className="btn btn-primary"
+              type="button"
+              onClick={() =>
+                onSave(selectedId, {
+                  name: productName,
+                  price: Number(price),
+                  image: imageUrl,
+                  tags: tags
+                    .split(',')
+                    .map((tag) => tag.trim())
+                    .filter(Boolean),
+                  description,
+                })
+              }
+            >
               Update Product
             </button>
-            <button className="btn btn-ghost" type="button" onClick={onClose}>
+
+            <button
+              className="btn btn-ghost"
+              type="button"
+              onClick={onClose}
+            >
               Cancel
             </button>
           </div>
