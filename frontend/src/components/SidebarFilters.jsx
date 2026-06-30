@@ -8,6 +8,9 @@ export default function SidebarFilters({
   onInStockChange,
   featuredOnly,
   onFeaturedChange,
+  onAddClick,
+  onEditClick,
+  onDeleteClick,
 }) {
   const options = categories.length
     ? ['All', ...categories.filter((c) => c !== 'All')]
@@ -15,17 +18,21 @@ export default function SidebarFilters({
 
   return (
     <aside className="sidebar-filters" id="categories">
-      <h2>Explore Products</h2>
-      <p className="sidebar-subtitle">Browse products using smart filters.</p>
+      <h2>Filters</h2>
+
+      
 
       <div className="filter-group">
-        <h3>Categories</h3>
+        <h3>Category</h3>
+
         <div className="filter-chips">
           {options.map((category) => (
             <button
               key={category}
               type="button"
-              className={`filter-chip ${selectedCategory === category ? 'active' : ''}`}
+              className={`filter-chip ${
+                selectedCategory === category ? "active" : ""
+              }`}
               onClick={() => onCategoryChange(category)}
             >
               {category}
@@ -36,25 +43,27 @@ export default function SidebarFilters({
 
       <div className="filter-group">
         <h3>Availability</h3>
+
         <label className="checkbox-row">
           <input
             type="checkbox"
             checked={inStockOnly}
             onChange={(e) => onInStockChange(e.target.checked)}
           />
-          In Stock Only
+          In stock only
         </label>
       </div>
 
       <div className="filter-group">
         <h3>Highlights</h3>
+
         <label className="checkbox-row">
           <input
             type="checkbox"
             checked={featuredOnly}
             onChange={(e) => onFeaturedChange(e.target.checked)}
           />
-          Featured Products
+          Featured products
         </label>
       </div>
     </aside>

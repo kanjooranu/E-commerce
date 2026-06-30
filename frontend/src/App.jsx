@@ -1,156 +1,95 @@
-import { useEffect, useMemo, useState } from 'react';
-import Header from './components/Header';
-import Hero from './components/Hero';
-import SidebarFilters from './components/SidebarFilters';
-import ProductToolbar from './components/ProductToolbar';
-import ProductGrid from './components/ProductGrid';
-import ProductDetailModal from './components/ProductDetailModal';
-import CartDrawer from './components/CartDrawer';
-import AddProductModal from './components/AddProductModal';
-import EditProductModal from './components/EditProductModal';
-import DeleteProductModal from './components/DeleteProductModal';
-import LoadingGrid from './components/LoadingGrid';
-import Footer from './components/Footer';
-import { filterProducts, getDisplayPrice, sortProducts } from './utils/productHelpers';
+import { useEffect, useMemo, useState } from "react";
+
+import Header from "./components/Header";
+import Hero from "./components/Hero";
+import FeaturedProducts from "./components/FeaturedProducts";
+import SidebarFilters from "./components/SidebarFilters";
+import ProductToolbar from "./components/ProductToolbar";
+import ProductGrid from "./components/ProductGrid";
+import ProductDetailModal from "./components/ProductDetailModal";
+import CartDrawer from "./components/CartDrawer";
+import AddProductModal from "./components/AddProductModal";
+import EditProductModal from "./components/EditProductModal";
+import DeleteProductModal from "./components/DeleteProductModal";
+import LoadingGrid from "./components/LoadingGrid";
+import Footer from "./components/Footer";
+
+import sampleProducts from "./data/products";
+
+import {
+  filterProducts,
+  getDisplayPrice,
+  sortProducts,
+} from "./utils/productHelpers";
 
 export default function App() {
-  const [products, setProducts] = useState([]);
+  const [products, setProducts] = useState(sampleProducts);
+
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-  const [search, setSearch] = useState('');
-  const [sortBy, setSortBy] = useState('featured');
-  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [error, setError] = useState("");
+
+  const [search, setSearch] = useState("");
+  const [sortBy, setSortBy] = useState("featured");
+
+  const [selectedCategory, setSelectedCategory] = useState("All");
   const [inStockOnly, setInStockOnly] = useState(false);
   const [featuredOnly, setFeaturedOnly] = useState(false);
+
   const [selectedProduct, setSelectedProduct] = useState(null);
+
   const [cartOpen, setCartOpen] = useState(false);
   const [cartItems, setCartItems] = useState([]);
+
   const [showAddModal, setShowAddModal] = useState(false);
   const [showEditModal, setShowEditModal] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
 
-  const openEditModal = () => {
-    if (products.length === 0) {
-      alert('No products available');
-      return;
-    }
-    setShowEditModal(true);
-  };
+  useEffect(() => {
+    setLoading(false);
+  }, []);
 
-  const openDeleteModal = () => {
-    if (products.length === 0) {
-      alert('No products available');
-      return;
-    }
-    setShowDeleteModal(true);
-  };
-  const handleAddProduct = async (productData) => {
-   try {
-    const response = await fetch('/api/products', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(productData),
-    });
-
-    if (!response.ok) {
-      throw new Error('Failed to add product');
-    }
-
-    const newProduct = await response.json();
+  const handleAddProduct = (productData) => {
+    const newProduct = {
+      _id: Date.now().toString(),
+      ...productData,
+    };
 
     setProducts((prev) => [...prev, newProduct]);
 
     setShowAddModal(false);
+  };
 
-    alert('Product added successfully!');
-  } catch (error) {
-    console.error(error);
-    alert('Error adding product');
-  }
- };
-
- const handleEditProduct = async (id, productData) => {
-  try {
-    const response = await fetch(`/api/products/${id}`, {
-      method: 'PUT',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(productData),
-    });
-
-    if (!response.ok) {
-      throw new Error('Failed to update product');
-    }
-
-    const updatedProduct = await response.json();
-
+  const handleEditProduct = (id, productData) => {
     setProducts((prev) =>
       prev.map((product) =>
-        product._id === id ? updatedProduct : product
+        product._id === id
+          ? {
+              ...product,
+              ...productData,
+            }
+          : product
       )
     );
 
     setShowEditModal(false);
+  };
 
-    alert('Product updated successfully');
-  } catch (error) {
-    console.error(error);
-    alert('Error updating product');
-  }
-}
- const handleDeleteProduct = async (id) => {
-  try {
-    const response = await fetch(
-      `/api/products/${id}`,
-      {
-        method: 'DELETE',
-      }
-    );
-
-    if (!response.ok) {
-      throw new Error('Failed to delete');
-    }
-
+  const handleDeleteProduct = (id) => {
     setProducts((prev) =>
       prev.filter((product) => product._id !== id)
     );
 
     setShowDeleteModal(false);
-
-    alert('Product deleted successfully');
-  } catch (error) {
-    console.error(error);
-    alert('Error deleting product');
-  }
-};
-
-  // Fetch products
-  const fetchProducts = async () => {
-    try {
-      const res = await fetch('http://localhost:5000/api/products');
-      const data = await res.json();
-      setProducts(data);
-    } catch (err) {
-      console.error(err);
-    }
   };
 
-  useEffect(() => {
-    fetch('/api/products')
-      .then((res) => {
-        if (!res.ok) throw new Error('Failed to load products');
-        return res.json();
-      })
-      .then(setProducts)
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
-  }, []);
-
   const categories = useMemo(
-    () => [...new Set(products.map((product) => product.category).filter(Boolean))],
+    () => [
+      ...new Set(
+        products
+          .map((product) => product.category)
+          .filter(Boolean)
+      ),
+    ],
     [products]
   );
 
@@ -161,14 +100,36 @@ export default function App() {
       inStockOnly,
       featuredOnly,
     });
-    return sortProducts(filtered, sortBy);
-  }, [products, search, selectedCategory, inStockOnly, featuredOnly, sortBy]);
 
-  const cartTotal = cartItems.reduce((sum, item) => sum + item.displayPrice, 0);
+    return sortProducts(filtered, sortBy);
+  }, [
+    products,
+    search,
+    selectedCategory,
+    inStockOnly,
+    featuredOnly,
+    sortBy,
+  ]);
+
+  const featuredProducts = useMemo(
+    () =>
+      products
+        .filter((product) => product.featured)
+        .slice(0, 3),
+    [products]
+  );
+
+  const cartTotal = cartItems.reduce(
+    (sum, item) => sum + item.displayPrice,
+    0
+  );
 
   function handleAddToCart(product) {
     setCartItems((current) => {
-      if (current.some((item) => item._id === product._id)) return current;
+      if (
+        current.some((item) => item._id === product._id)
+      )
+        return current;
 
       return [
         ...current,
@@ -180,20 +141,31 @@ export default function App() {
         },
       ];
     });
+
     setCartOpen(true);
   }
 
   function handleRemoveFromCart(productId) {
-    setCartItems((current) => current.filter((item) => item._id !== productId));
+    setCartItems((current) =>
+      current.filter((item) => item._id !== productId)
+    );
   }
-
-  return (
+    return (
     <div className="app">
-      <Header cartCount={cartItems.length} onCartClick={() => setCartOpen(true)} />
-      <Hero />
+      <Header
+        cartCount={cartItems.length}
+        onCartClick={() => setCartOpen(true)}
+      />
+      
+      <Hero/>
+      
 
       <main className="storefront" id="shop">
-        {error && <p className="error-banner">{error}</p>}
+        {error && (
+          <p className="error-banner">{error}</p>
+        
+        )}
+        
 
         <section className="catalog">
           <SidebarFilters
@@ -204,6 +176,23 @@ export default function App() {
             onInStockChange={setInStockOnly}
             featuredOnly={featuredOnly}
             onFeaturedChange={setFeaturedOnly}
+            onAddClick={() => setShowAddModal(true)}
+            onEditClick={() => {
+              if (products.length === 0) {
+                alert("No products available");
+                return;
+              }
+
+              setShowEditModal(true);
+            }}
+            onDeleteClick={() => {
+              if (products.length === 0) {
+                alert("No products available");
+                return;
+              }
+
+              setShowDeleteModal(true);
+            }}
           />
 
           <div className="catalog-main">
@@ -213,10 +202,23 @@ export default function App() {
               sortBy={sortBy}
               onSortChange={setSortBy}
               resultCount={filteredProducts.length}
+              resultCount={filteredProducts.length}
               onAddClick={() => setShowAddModal(true)}
-              onEditClick={openEditModal}
-              onDeleteClick={openDeleteModal}
-            />
+              onEditClick={() => {
+               if (products.length === 0) {
+                alert("No products available");
+                return;
+              }
+              setShowEditModal(true);
+                }}
+              onDeleteClick={() => {
+              if (products.length === 0) {
+               alert("No products available");
+              return;
+              }
+              setShowDeleteModal(true);
+              }}
+           />
 
             {loading ? (
               <LoadingGrid />
@@ -238,25 +240,31 @@ export default function App() {
         product={selectedProduct}
         onClose={() => setSelectedProduct(null)}
         onAddToCart={handleAddToCart}
-        inCart={cartItems.some((item) => item._id === selectedProduct?._id)}
+        inCart={cartItems.some(
+          (item) => item._id === selectedProduct?._id
+        )}
       />
+
       <AddProductModal
         open={showAddModal}
         onClose={() => setShowAddModal(false)}
         onSave={handleAddProduct}
-      /> 
+      />
+
       <EditProductModal
         open={showEditModal}
         onClose={() => setShowEditModal(false)}
         products={products}
         onSave={handleEditProduct}
       />
+
       <DeleteProductModal
         open={showDeleteModal}
         onClose={() => setShowDeleteModal(false)}
         products={products}
         onDelete={handleDeleteProduct}
       />
+
       <CartDrawer
         open={cartOpen}
         items={cartItems}

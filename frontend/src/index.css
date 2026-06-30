@@ -1,23 +1,18 @@
 /* ── Tokens ─────────────────────────────────────────────── */
 
 :root {
-  --bg: #0b0e14;
-  --surface: #141a24;
-  --surface-elevated: #1a2230;
-  --surface-muted: #1e2736;
-  --card-media-bg: #ffffff;
-  --text: #f1f5f9;
-  --text-muted: #94a3b8;
-  --border: #2a3444;
-  --primary: #7c5cff;
-  --primary-dark: #6344f0;
-  --danger: #e54d4d;
-  --header-bg: #f5f5f7;
-  --header-text: #111827;
-  --header-muted: #6b7280;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface-muted: #eef2f8;
+  --text: #111827;
+  --text-muted: #6b7280;
+  --border: #e5e7eb;
+  --primary: #4f46e5;
+  --primary-dark: #4338ca;
+  --danger: #dc2626;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.16);
   --radius: 16px;
   --radius-sm: 10px;
   --header-height: 72px;
@@ -69,7 +64,6 @@ svg {
 
 .app {
   min-height: 100vh;
-  background: var(--bg);
 }
 
 /* ── Header ─────────────────────────────────────────────── */
@@ -78,8 +72,9 @@ svg {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: var(--header-bg);
-  border-bottom: 1px solid #e5e7eb;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
 }
 
 .promo-bar {
@@ -94,7 +89,6 @@ svg {
   height: var(--header-height);
   display: flex;
   align-items: center;
-  color: var(--header-text);
 }
 
 .header-inner {
@@ -132,12 +126,12 @@ svg {
 .nav-links {
   display: none;
   gap: 1.5rem;
-  color: var(--header-muted);
+  color: var(--text-muted);
   font-size: 0.95rem;
 }
 
 .nav-links a:hover {
-  color: var(--header-text);
+  color: var(--text);
 }
 
 .header-actions {
@@ -153,7 +147,7 @@ svg {
   border: none;
   border-radius: 999px;
   background: transparent;
-  color: var(--header-text);
+  color: var(--text);
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -161,7 +155,7 @@ svg {
 }
 
 .icon-btn:hover {
-  background: rgba(17, 24, 39, 0.08);
+  background: var(--surface-muted);
 }
 
 .cart-count {
@@ -204,12 +198,12 @@ svg {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #6366f1, var(--primary));
+  background: var(--primary);
   color: #fff;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: linear-gradient(135deg, #5558e3, var(--primary-dark));
+  background: var(--primary-dark);
 }
 
 .btn-secondary {
@@ -229,12 +223,6 @@ svg {
   color: var(--text);
 }
 
-.btn-card-secondary {
-  background: var(--surface-muted);
-  color: var(--text);
-  border: 1px solid var(--border);
-}
-
 .btn-lg {
   padding: 0.85rem 1.35rem;
 }
@@ -245,7 +233,6 @@ svg {
   width: min(var(--max-width), calc(100% - 2rem));
   margin: 0 auto;
   padding: 2rem 0 3rem;
-  background: var(--bg);
 }
 
 .error-banner {
@@ -295,7 +282,6 @@ svg {
   grid-template-columns: 260px 1fr;
   gap: 1.5rem;
   align-items: start;
-  margin-top: 0;
 }
 
 /* ── Sidebar filters ────────────────────────────────────── */
@@ -303,15 +289,16 @@ svg {
 .sidebar-filters {
   position: sticky;
   top: calc(var(--header-height) + 1rem);
-  padding: 0.25rem 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
 }
 
 .sidebar-filters h2 {
-  font-family: 'DM Sans', system-ui, sans-serif;
-  font-size: clamp(1.6rem, 2.5vw, 2rem);
-  font-weight: 700;
-  margin-bottom: 0.35rem;
-  color: var(--text);
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
 }
 
 .filter-group + .filter-group {
@@ -336,8 +323,8 @@ svg {
 
 .filter-chip {
   border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text-muted);
+  background: #fff;
+  color: var(--text);
   border-radius: 999px;
   padding: 0.45rem 0.8rem;
   font-size: 0.85rem;
@@ -368,54 +355,10 @@ svg {
 
 .product-toolbar {
   display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  margin-bottom: 1.25rem;
-}
-
-.toolbar-top {
-  display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem;
-}
-
-.toolbar-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-}
-
-.action-btn {
-  border: none;
-  border-radius: 999px;
-  padding: 0.65rem 1.1rem;
-  font-weight: 600;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: background 0.2s ease, opacity 0.2s ease;
-  white-space: nowrap;
-}
-
-.toolbar-bottom {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  color: var(--text-muted);
-  font-size: 0.92rem;
-}
-
-.result-count {
-  font-weight: 600;
-  color: var(--text);
-}
-
-.sidebar-subtitle {
-  color: var(--text-muted);
-  font-size: 0.92rem;
-  margin: -0.5rem 0 1.25rem;
+  margin-bottom: 1.25rem;
 }
 
 .search-field {
@@ -427,7 +370,7 @@ svg {
   border: 1px solid var(--border);
   border-radius: 999px;
   padding: 0.65rem 1rem;
-  color: var(--text);
+  box-shadow: var(--shadow-sm);
 }
 
 .search-field input {
@@ -435,11 +378,6 @@ svg {
   outline: none;
   width: 100%;
   background: transparent;
-  color: var(--text);
-}
-
-.search-field input::placeholder {
-  color: var(--text-muted);
 }
 
 .toolbar-meta {
@@ -460,8 +398,7 @@ svg {
   border: 1px solid var(--border);
   border-radius: 999px;
   padding: 0.45rem 0.85rem;
-  background: var(--surface);
-  color: var(--text);
+  background: #fff;
   cursor: pointer;
 }
 
@@ -475,7 +412,7 @@ svg {
 }
 
 .product-card {
-  background: var(--surface-elevated);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
@@ -493,8 +430,8 @@ svg {
 .product-card-media {
   position: relative;
   border: none;
-  padding: 1rem;
-  background: var(--card-media-bg);
+  padding: 0;
+  background: none;
   cursor: pointer;
   width: 100%;
 }
@@ -502,7 +439,7 @@ svg {
 .product-card-media img {
   width: 100%;
   aspect-ratio: 4 / 3;
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .product-card-badges {
@@ -515,12 +452,11 @@ svg {
 }
 
 .product-card-body {
-  padding: 1rem 1.1rem 1.15rem;
+  padding: 1rem;
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 0.55rem;
   flex: 1;
-  background: var(--surface);
 }
 
 .product-card-category {
@@ -535,9 +471,8 @@ svg {
   background: none;
   padding: 0;
   text-align: left;
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   font-weight: 700;
-  color: var(--text);
   cursor: pointer;
 }
 
@@ -552,9 +487,8 @@ svg {
 }
 
 .price-current {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 700;
-  color: var(--text);
 }
 
 .price-was {
@@ -677,7 +611,7 @@ svg {
 }
 
 .skeleton {
-  background: linear-gradient(90deg, #1e2736 25%, #2a3444 50%, #1e2736 75%);
+  background: linear-gradient(90deg, #eef2f8 25%, #f8fafc 50%, #eef2f8 75%);
   background-size: 200% 100%;
   animation: shimmer 1.4s infinite;
   border-radius: var(--radius-sm);
@@ -723,15 +657,9 @@ svg {
   max-height: calc(100vh - 2rem);
   overflow: auto;
   background: #fff;
-  color: #111827;
   border-radius: calc(var(--radius) + 4px);
   box-shadow: var(--shadow-lg);
   z-index: 51;
-}
-
-.modal-panel-form {
-  max-width: 520px;
-  width: calc(100% - 2rem);
 }
 
 .modal-close {
@@ -1084,10 +1012,27 @@ svg {
     grid-template-columns: 1fr;
   }
 }
-/* ===== CRUD action buttons (toolbar) ===== */
+/* ===== Admin CRUD Buttons ===== */
+
+.admin-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.admin-btn {
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  padding: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
 
 .add-btn {
-  background: linear-gradient(135deg, #6366f1, var(--primary));
+  background: var(--primary);
   color: white;
 }
 
@@ -1108,182 +1053,63 @@ svg {
 .delete-btn:hover {
   opacity: 0.9;
 }
+export default function ProductToolbar({
+  search,
+  onSearchChange,
+  sortBy,
+  onSortChange,
+  resultCount,
+  onAddClick,
+  onEditClick,
+  onDeleteClick,
+}) {
+  return (
+    <div className="product-toolbar">
+      <div className="toolbar-top">
+        <div className="search-field">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5Zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14Z" />
+          </svg>
 
-/* ── Product form modal ─────────────────────────────────── */
+          <input
+            type="search"
+            placeholder="Search products..."
+            value={search}
+            onChange={(e) => onSearchChange(e.target.value)}
+            aria-label="Search products"
+          />
+        </div>
 
-.product-form-fields {
-  display: flex;
-  flex-direction: column;
-  gap: 1.1rem;
-  margin-top: 1.25rem;
-}
+        <div className="toolbar-actions">
+          <button type="button" className="action-btn add-btn" onClick={onAddClick}>
+            + Add Product
+          </button>
 
-.form-field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-}
+          <button type="button" className="action-btn edit-btn" onClick={onEditClick}>
+            Edit Product
+          </button>
 
-.form-field-row {
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-}
+          <button type="button" className="action-btn delete-btn" onClick={onDeleteClick}>
+            Delete Product
+          </button>
+        </div>
+      </div>
 
-.form-label {
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: #374151;
-}
+      <div className="toolbar-bottom">
+        <p className="result-count">{resultCount} Products</p>
 
-.required {
-  color: var(--danger);
-}
+        <label className="sort-field">
+          Sort By
 
-.form-field input,
-.form-field textarea,
-.form-select {
-  width: 100%;
-  border: 1px solid #d1d5db;
-  border-radius: 10px;
-  padding: 0.85rem 0.95rem;
-  font-size: 0.95rem;
-  color: #111827;
-  background: #fff;
-}
-
-.form-field input:focus,
-.form-field textarea:focus,
-.form-select:focus {
-  outline: 2px solid rgba(124, 92, 255, 0.25);
-  border-color: var(--primary);
-}
-
-.form-field textarea {
-  resize: vertical;
-  min-height: 110px;
-}
-
-.form-hint {
-  font-size: 0.78rem;
-  color: #6b7280;
-}
-
-.optional-hint {
-  font-style: italic;
-}
-
-.form-image-preview {
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  padding: 0.75rem;
-  background: #f9fafb;
-}
-
-.form-image-preview img {
-  width: 100%;
-  max-height: 180px;
-  object-fit: contain;
-}
-
-.modal-panel-form .modal-content h2 {
-  font-family: 'DM Sans', system-ui, sans-serif;
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #111827;
-}
-
-.modal-form-actions {
-  display: flex;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
-  padding-top: 0.25rem;
-}
-
-.modal-panel-form .btn-ghost {
-  background: #f3f4f6;
-  color: #374151;
-}
-
-/* Toggle switch */
-.toggle-switch {
-  position: relative;
-  display: inline-flex;
-  width: 52px;
-  height: 28px;
-  cursor: pointer;
-}
-
-.toggle-switch input {
-  opacity: 0;
-  width: 0;
-  height: 0;
-}
-
-.toggle-slider {
-  position: absolute;
-  inset: 0;
-  background: #d1d5db;
-  border-radius: 999px;
-  transition: background 0.2s ease;
-}
-
-.toggle-slider::before {
-  content: '';
-  position: absolute;
-  width: 22px;
-  height: 22px;
-  left: 3px;
-  top: 3px;
-  background: #fff;
-  border-radius: 50%;
-  transition: transform 0.2s ease;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
-}
-
-.toggle-switch input:checked + .toggle-slider {
-  background: var(--primary);
-}
-
-.toggle-switch input:checked + .toggle-slider::before {
-  transform: translateX(24px);
-}
-
-/* Star rating input */
-.star-rating-input {
-  display: flex;
-  gap: 0.25rem;
-}
-
-.star-rating-input-star {
-  border: none;
-  background: none;
-  font-size: 1.65rem;
-  line-height: 1;
-  color: #d1d5db;
-  cursor: pointer;
-  padding: 0;
-}
-
-.star-rating-input-star.active {
-  color: #fbbf24;
-}
-
-.star-rating-input-star:hover,
-.star-rating-input-star:focus {
-  color: #fbbf24;
-}
-
-.toolbar-actions .add-btn {
-  background: linear-gradient(135deg, #6366f1, var(--primary));
-}
-
-.toolbar-actions .edit-btn {
-  background: var(--surface-muted);
-  color: var(--text);
-  border: 1px solid var(--border);
-}
-
-.checkbox-row input {
-  accent-color: var(--primary);
+          <select value={sortBy} onChange={(e) => onSortChange(e.target.value)}>
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low → High</option>
+            <option value="price-desc">Price: High → Low</option>
+            <option value="rating">Top Rated</option>
+            <option value="name">Name A-Z</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  );
 }
